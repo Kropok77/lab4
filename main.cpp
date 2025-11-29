@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 using namespace std;
+#define O
 struct Dynarray {
     private:
 
@@ -17,7 +18,7 @@ struct Dynarray {
         }else 
         if (matrix != nullptr) {
             for (int i = 0; i < length; i++) {
-                delete[] (matrix+i); 
+                delete[] *(matrix+i); 
             }
             delete[] matrix;         
             matrix = nullptr;
@@ -83,17 +84,64 @@ struct Dynarray {
 };
 
 int main(){
-    Dynarray masm("matrix",2);
-    Dynarray masf1("float",2);
-    masf1.ChangeValue(0,2);
-    masf1.ChangeValue(1,7);
-    cout<<*(masf1.GetDatF()+0)<<" "<<*(masf1.GetDatF()+1)<<endl;
-    Dynarray masf2("float",2);
-    masf2.ChangeValue(0,10);
-    masf2.ChangeValue(1,25);
-    cout<<*(masf2.GetDatF()+0)<<" "<<*(masf2.GetDatF()+1)<<endl;
-    masm.ChangeValue(0,masf1.GetDatF());
-    masm.ChangeValue(1,masf2.GetDatF());
-    cout<<*(*(masm.GetDatM()))<<" "<<*(*(masm.GetDatM())+1)<<" "<<*(*(masm.GetDatM()+1))<<" "<<*(*(masm.GetDatM()+1)+1)<<endl;
-    //masm.ChangeValue(0,)
+    int kd;
+    int kizm;
+
+#ifdef O
+    kd=3;
+    kizm=4;
+    Dynarray mas("matrix",kd);
+    Dynarray b("float",kizm);
+    b.ChangeValue(0,10);
+    b.ChangeValue(1,12);
+    b.ChangeValue(2,14);
+    b.ChangeValue(3,11);
+    mas.ChangeValue(0,b.GetDatF());
+    
+    b=Dynarray("float",kizm);
+    b.ChangeValue(0,5);
+    b.ChangeValue(1,4);
+    b.ChangeValue(2,7);
+    b.ChangeValue(3,8);
+    mas.ChangeValue(1,b.GetDatF());
+    b=Dynarray("float",kizm);
+    b.ChangeValue(0,20);
+    b.ChangeValue(1,22);
+    b.ChangeValue(2,25);
+    b.ChangeValue(3,21);
+    mas.ChangeValue(2,b.GetDatF());
+    for (int x=0;x<kd;x++){
+        for (int y=0;y<kizm;y++){
+            cout<<*(*(mas.GetDatM()+x)+y)<<" ";
+        }
+        cout<<endl;
+    }
+#endif    
+#ifndef O
+    cout<<"Введите количество дней: ";
+    cin>>kd;
+    cout<<endl;
+    cout<<"Введите количество измерений в дне: ";
+    cin>>kizm;
+    cout<<endl;
+    Dynarray mas("matrix",kd);
+    Dynarray b("float",kizm);
+    for (int i=0;i<kd;i++){
+        cout<<"День "<<i+1<<": ";
+        
+        for (int x=0;x<kizm;x++){
+            float ch;
+            cin>>ch;
+            b.ChangeValue(x,ch);
+        }
+        mas.ChangeValue(i,b.GetDatF());
+    }
+    
+    for (int x=0;x<kd;x++){
+        for (int y=0;y<kizm;y++){
+            cout<<*(*(mas.GetDatM()+x)+y)<<" ";
+        }
+        cout<<endl;
+    }
+#endif
 }
