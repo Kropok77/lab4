@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 using namespace std;
-#define O
+#define O1
 struct Dynarray {
     private:
 
@@ -198,7 +198,7 @@ int main(){
         cout<<endl;
     }
     float obsr=mas.dayAverage(kizm);
-    cout<<obsr<<endl;
+    cout<<"Общая средняя температура: "<<obsr<<endl;
     cout<<"Теплые дни:"<<endl;
     for (int z=0;z<kd;z++){
         if (mas.dayAverage(kizm,z)>obsr){
